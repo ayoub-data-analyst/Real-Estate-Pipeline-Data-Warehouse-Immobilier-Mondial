@@ -1,6 +1,22 @@
 
 # Real Estate Pipeline — Data Warehouse Immobilier Mondial
 
+## How the warehouse works
+
+This team project turns 2,060 property listings from multiple countries into a Snowflake warehouse for Power BI. The raw CSV includes duplicates and inconsistent values. The Silver layer cleans the records before dbt builds a star schema for comparing properties by location, type and date.
+
+```mermaid
+flowchart LR
+    A[CSV listings] --> B[Snowflake Bronze]
+    B --> C[Clean and deduplicate]
+    C --> D[Gold star schema]
+    D --> E[Power BI]
+```
+
+The Airflow DAG `real_estate_full_pipeline` coordinates the workflow. Start with `fact_listings` and join `dim_location`, `dim_property` or `dim_date` for the comparison you need.
+
+## Documentation en français
+
 > Pipeline de données de bout en bout : **CSV brut → Snowflake (Bronze/Silver/Gold) → dbt → Airflow → Power BI**
 > Projet de groupe — [INT-Maroc] DATA Analyst
 
